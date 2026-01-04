@@ -50,8 +50,8 @@ const educationData = [
     mascot: "📘",
     year: "2022 - 2026",
     achievements: [
-      "CGPA: 8.37",
-      "3x Hackathon winner",
+      "CGPA: 9.51",
+      "2x Hackathon winner",
       "Winner: Impact X Hackathon (2025) & Bit Bash Hackathon (2025)",
     ],
     skills: ["DSA", "OS", "JAVA", "CN", "DBMS", "AI"],
@@ -61,11 +61,11 @@ const educationData = [
   },
   {
     degree: "Intermediate (MPC)",
-    school: "AP Model Junior College, Rayachoty",
+    school: "Sri vivekananda junior college chittoor",
     mascot: "📗",
     year: "2020-2022",
     achievements: [
-      "Percentage: 75%",
+      "Percentage: 81%",
       "Completed MPC with Physics, Chemistry, and Mathematics",
     ],
     skills: ["Physics", "Chemistry", "Mathematics", "Analytical Thinking"],
@@ -75,11 +75,11 @@ const educationData = [
   },
   {
     degree: "Secondary School Certificate (SSC)",
-    school: "AP Model School, Rayachoty",
+    school: "Z.P.H.S A L PURAM",
     mascot: "📗",
     year: "2020",
-    achievements: ["Percentage: 90%", "Completed 10th grade with优异 academic performance"],
-    skills: ["Maths", "English", "Science", "Social"],
+    achievements: ["Percentage: 97%", "Completed 10th grade with outstanding academic performance"],
+    skills: ["Maths", "English", "Science", "Social", "Sports"],
     description:
       "Developed strong analytical thinking, problem-solving skills, and a disciplined learning approach during school years.",
     onClick: () => console.log("SSC clicked")
@@ -179,11 +179,10 @@ export default function Education() {
             <EducationTiltCard key={index} onClick={edu.onClick} index={index}>
               <motion.div
                 variants={cardVariants}
-                className={`relative border rounded-xl p-8 transition-all duration-300 bg-gray-900/50 backdrop-blur-sm shadow-2xl ${
-                  hoveredIndex === index
+                className={`relative border rounded-xl p-8 transition-all duration-300 bg-gray-900/50 backdrop-blur-sm shadow-2xl ${hoveredIndex === index
                     ? "border-teal-500 scale-[1.02] shadow-teal-500/40"
                     : "border-blue-400/20"
-                }`}
+                  }`}
                 onMouseEnter={() => setHoveredIndex(index)}
                 onMouseLeave={() => setHoveredIndex(null)}
                 whileHover={{ y: -10 }}

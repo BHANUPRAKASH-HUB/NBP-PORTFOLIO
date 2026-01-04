@@ -47,10 +47,10 @@ const TiltCard = ({ children, onClick, className = "", onMouseEnter, onMouseLeav
 
 const ExperienceCard = ({ title, company, period, description, icon: Icon, onClick }) => {
   const [isHovered, setIsHovered] = useState(false);
-  
+
   return (
-    <TiltCard 
-      onClick={onClick} 
+    <TiltCard
+      onClick={onClick}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -66,7 +66,7 @@ const ExperienceCard = ({ title, company, period, description, icon: Icon, onCli
             <Icon className="w-12 h-12 text-cyan-400 relative z-10" />
           </motion.div>
           <div className="space-y-3">
-            <motion.h3 
+            <motion.h3
               className="text-2xl font-bold text-transparent bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 bg-clip-text animate-text-glow"
               animate={{ scale: isHovered ? 1.02 : 1 }}
               transition={{ duration: 0.2 }}
@@ -79,7 +79,7 @@ const ExperienceCard = ({ title, company, period, description, icon: Icon, onCli
                 {period}
               </span>
             </div>
-            <motion.p 
+            <motion.p
               className="text-gray-300 border-l-4 border-blue-500/50 pl-4 leading-relaxed"
               animate={{ paddingLeft: isHovered ? 16 : 16 }}
             >
@@ -93,19 +93,19 @@ const ExperienceCard = ({ title, company, period, description, icon: Icon, onCli
 };
 
 // Award Card Component
-const AwardCard = ({ 
-  title, 
-  issuer, 
-  period, 
-  icon: Icon, 
+const AwardCard = ({
+  title,
+  issuer,
+  period,
+  icon: Icon,
   onClick,
   status = "award" // "award", "achievement", "winner", "finalist"
 }) => {
   const [isHovered, setIsHovered] = useState(false);
-  
+
   // Different colors based on status
   const getStatusColors = () => {
-    switch(status) {
+    switch (status) {
       case "winner":
         return "from-yellow-500/20 to-amber-500/20 border-yellow-500/30";
       case "finalist":
@@ -116,9 +116,9 @@ const AwardCard = ({
         return "from-green-500/20 to-teal-500/20 border-green-500/30";
     }
   };
-  
+
   return (
-    <TiltCard 
+    <TiltCard
       onClick={onClick}
       className={`transition-all duration-300 ${isHovered ? 'scale-[1.03] z-20' : ''}`}
       onMouseEnter={() => setIsHovered(true)}
@@ -138,7 +138,7 @@ const AwardCard = ({
               </motion.div>
             </div>
             <div className="flex-1 min-w-0">
-              <motion.h3 
+              <motion.h3
                 className="text-lg font-bold text-white mb-1 truncate"
                 animate={{ scale: isHovered ? 1.02 : 1 }}
                 transition={{ duration: 0.2 }}
@@ -150,12 +150,11 @@ const AwardCard = ({
                 <span className="text-xs bg-blue-400/10 text-blue-300 px-2 py-1 rounded-full">
                   {period}
                 </span>
-                <span className={`text-xs px-2 py-1 rounded-full capitalize ${
-                  status === 'winner' ? 'bg-gradient-to-r from-yellow-500/20 to-amber-500/20 text-yellow-400 border border-yellow-500/30' :
-                  status === 'finalist' ? 'bg-gradient-to-r from-blue-500/20 to-cyan-500/20 text-blue-400 border border-blue-500/30' :
-                  status === 'achievement' ? 'bg-gradient-to-r from-purple-500/20 to-pink-500/20 text-purple-400 border border-purple-500/30' :
-                  'bg-gradient-to-r from-green-500/20 to-teal-500/20 text-green-400 border border-green-500/30'
-                }`}>
+                <span className={`text-xs px-2 py-1 rounded-full capitalize ${status === 'winner' ? 'bg-gradient-to-r from-yellow-500/20 to-amber-500/20 text-yellow-400 border border-yellow-500/30' :
+                    status === 'finalist' ? 'bg-gradient-to-r from-blue-500/20 to-cyan-500/20 text-blue-400 border border-blue-500/30' :
+                      status === 'achievement' ? 'bg-gradient-to-r from-purple-500/20 to-pink-500/20 text-purple-400 border border-purple-500/30' :
+                        'bg-gradient-to-r from-green-500/20 to-teal-500/20 text-green-400 border border-green-500/30'
+                  }`}>
                   {status}
                 </span>
               </div>
@@ -171,12 +170,12 @@ const ExperienceSection = () => {
   const experiences = [
     {
       icon: Network,
-      title: "GeeksforGeeks Campus Ambassador",
-      company: "GeeksforGeeks & Institution's Innovation Council",
-      period: "2024 - Present",
+      title: "GOOGLE DEVELOPER GROUPS",
+      company: "GOOGLE CLOUD ",
+      period: "2023 - Present",
       description:
         "Organized technical content, organized events, and engaged peers with DSA & coding initiatives. Advocated innovation and entrepreneurship on campus and enhanced student engagement in IIC initiatives.",
-      onClick: () => console.log("GeeksforGeeks Campus Ambassador clicked")
+      onClick: () => console.log("GDG COMMUNITY clicked")
     },
     {
       icon: Layers,
@@ -202,7 +201,7 @@ const ExperienceSection = () => {
   const awards = [
     {
       title: "Google Cloud Agentic AI Day Grand Finale",
-      issuer: "Hack2skill",
+      issuer: "Hack2skill and google cloud",
       period: "Jul 2025",
       icon: Trophy,
       status: "finalist",
@@ -216,14 +215,7 @@ const ExperienceSection = () => {
       status: "winner",
       onClick: () => console.log("Bit Bash Hackathon Winner clicked")
     },
-    {
-      title: "Idea Hackathon Finalists",
-      issuer: "HBSU University Mumbai",
-      period: "Apr 2025",
-      icon: Medal,
-      status: "finalist",
-      onClick: () => console.log("Idea Hackathon Finalist clicked")
-    },
+
     {
       title: "Impact X Hackathon Winner",
       issuer: "Madanapalli Institute of Technology and Science",
@@ -234,7 +226,7 @@ const ExperienceSection = () => {
     },
     {
       title: "Dynamic Hackathon Finalists",
-      issuer: "Heft Cranes and Dynamic Crabe Engineers",
+      issuer: "Heft Cranes and Dynamic Crane Engineers",
       period: "Mar 2025",
       icon: Star,
       status: "finalist",
@@ -249,6 +241,15 @@ const ExperienceSection = () => {
       onClick: () => console.log("Smart India Hackathon Finalist clicked")
     },
     {
+      title: "Smart India Hackathon Finalists 2023",
+      issuer: "Department of Education Council",
+      period: "Dec 2023",
+      icon: Award,
+      status: "finalist",
+      onClick: () => console.log("Smart India Hackathon Finalist clicked")
+    },
+
+    {
       title: "Pro Solvo Hackathon Finalists",
       issuer: "SVCET College collaboration with SIE Cell",
       period: "Aug 2024",
@@ -257,40 +258,26 @@ const ExperienceSection = () => {
       onClick: () => console.log("Pro Solvo Hackathon Finalist clicked")
     },
     {
-      title: "AIgnite Hackathon Winner",
+      title: "AIgnite Hackathon Finalists",
       issuer: "Department of CSE and SIE Cell",
       period: "Mar 2024",
       icon: Trophy,
-      status: "winner",
-      onClick: () => console.log("AIgnite Hackathon Winner clicked")
-    },
-    {
-      title: "Azure Hackathon Finalists",
-      issuer: "Bee Koder",
-      period: "Mar 2024",
-      icon: Star,
       status: "finalist",
-      onClick: () => console.log("Azure Hackathon Finalist clicked")
+      onClick: () => console.log("AIgnite Hackathon Finalist clicked")
     },
+
   ];
 
   const honors = [
     {
-      title: "Preplexity Campus Partner",
-      issuer: "Perplexity",
-      period: "Oct 2025 - Present",
+      title: "google developer groups",
+      issuer: "google cloud",
+      period: "Oct 2023 - Present",
       icon: Star,
       status: "achievement",
-      onClick: () => console.log("Preplexity Campus Partner clicked")
+      onClick: () => console.log("google developer groups clicked")
     },
-    {
-      title: "Campus Ambassador",
-      issuer: "GeeksforGeeks",
-      period: "Jul 2024 - Present",
-      icon: Award,
-      status: "achievement",
-      onClick: () => console.log("GeeksforGeeks Campus Ambassador clicked")
-    },
+
     {
       title: "Innovation Ambassador",
       issuer: "Institution's Innovation Council",
